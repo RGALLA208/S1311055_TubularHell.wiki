@@ -39,7 +39,7 @@ Code:
 		}`
 ## [3] - Soft-Clip:
 The Soft-Clip algorithm is as the name suggests more mellow than its 'Hard-Clip' cousin. It applies a more gradual form of clipping through the use of more thresholds that each gradually clip the signal as it passes them. These algorithms are the foundation of most overdrive effects as they provide distortion without too much noise or loss of original tone.
-`else if (distortionSelect == 3) { //SoftClipping
+`else if (distortionSelect == 3) { 
 			float threshold1 = 1.0f / 3.0f; //Thresh 1 = 1/3
 			float threshold2 = 2.0f / 3.0f; // Thresh2 = 2/3
 		
@@ -55,17 +55,18 @@ The Soft-Clip algorithm is as the name suggests more mellow than its 'Hard-Clip'
 				out = (((1.8f* in) * wet) + ((cleanSignal * (1.f - wet) / 2.f)));`
 ## [4] - Soft-Clip Exponential:
 The Exponential Soft-Clip is fairly similiar to the regular Soft-Clip algorithm, however it is famously more stable harmonically [2].
-`else if (distortionSelect == 4) //SoftClipping exponential
+
+'else if (distortionSelect == 4) 
 		{
-			if (in > 0) 
-				out = (((1.0f - expf(-in)) * wet) + ((cleanSignal * (1.f - wet))));
-			else
-				out = (((-1.0f + expf(in)) * wet) + ((cleanSignal * (1.f - wet))));
+			`if (in > 0) `
+				`out = (((1.0f - expf(-in)) * wet) + ((cleanSignal * (1.f - wet))));`
+			`else`
+				`out = (((-1.0f + expf(in)) * wet) + ((cleanSignal * (1.f - wet))));`
 	
 		}`
 ## [5] - Full-Wave Rectifier:
 The Full-Wave rectifier algorithm changes any negative input signals into positive ones of the same value. The benefit of doing this is the addition of an octave harmonic  [3].
-`else if (distortionSelect == 5) { // Full-wave rectifier (absolute value)
+`else if (distortionSelect == 5) { 
 
 			out =(((fabsf(in)) * wet) + (cleanSignal * ((1.f - wet) / 2.f)));
 		}`
