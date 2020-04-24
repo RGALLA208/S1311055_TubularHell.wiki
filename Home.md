@@ -99,6 +99,7 @@ The TanH algorithm can occasionally not be used on startup
 ## Clicks when changing parameters
 When switching between algorithms or Filters an audible click can be heard for a moment.
 
+## The Mix button can be occasionally unreliable, for example working the wrong way round for Soft-Clip.
 # SOURCES/REFERENCES:
 
 ### [1] - DIGITAL IMPLEMENTATION OF MUSICAL DISTORTION CIRCUITS BY ANALYSIS AND SIMULATION, David Te-Mao Yeh
