@@ -80,28 +80,37 @@ The Half-Wave rectifier makes any value less than zero then equal to zero, there
 				out = 0;
 		}`
 
-# === FUTURE DEVELOPMENTS ===
+# == REFLECTION ==
+## 1) What aspects of the plugin were you able to undertake?
+ *  The development and exploration of several suitable non-linear algorithms for an Overdrive pedal
+ * Developing a plugin with a custom GUI and parameters that are fully controllable and automatable
+ *  The ability to save the plugin's state
 
-## Implementing Oversampling:
+## 2) What bugs does your plugin currently have (if any)?
+
+### Issues with Tanh algorithm
+The TanH algorithm can occasionally not operate properly on initialisation
+
+### Clicks when changing parameters
+When making drastic changes to parameters or switching between algorithms/Filter,s an audible click is output into the DAW's audio.
+
+### Issues with Mix dial
+For some algorithms (e.g. Soft-Clip), the wet dial can have its ratio set the wrong way round or not seem to change the balance. The order and distribution of brackets during calculations has been checked and no clear issue is present.
+  
+## 3) Were you to continue to develop this project, what would be the next step(s)? How
+## would you improve upon or develop the work? 
+While the plugin in it's current state functions well at producing a good overdrive tone for guitar reminiscent of a Tube Screamer, I would like to further develop this with more complex systems that better recreate it's unique character. Such as:
+
+### [1] - Implementing Oversampling:
 Developing the ability to Oversample input signals using the 'Oversample' classes of the DSP modules would greatly reduce the presence of aliasing nonharmonic frequencies. 
 
-## Filter Stages:
+### [2] - Filter Stages:
 To effectively simulate the Ibanez Tube Screamer, the development of two cascading High-pass filters (at fixed cutoffs) followed by a Low-pass at the output is necessary [3]. This could not be implemented to full operation unfortunately, but is one of the most important areas for further expansion.
 
-## Multi-Band Processing:
-The implementation of Multi-Band processing into the plugin could provide a greatly increased degree of control across the spectrum of the signal.
+### [3] - Multi-Band Processing:
+The implementation of Multi-Band processing into the plugin could provide a greatly increased degree of control in different regions of the signal's spectrum.
 
-
-# === KNOWN BUGS/ISSUES ===
-
-## Unreliable Tanh algorithm
-The TanH algorithm can occasionally not be used on startup
-
-## Clicks when changing parameters
-When switching between algorithms or Filters an audible click can be heard for a moment.
-
-## The Mix button can be occasionally unreliable, for example working the wrong way round for Soft-Clip.
-# SOURCES/REFERENCES:
+# ==SOURCES/REFERENCES:==
 
 ### [1] - DIGITAL IMPLEMENTATION OF MUSICAL DISTORTION CIRCUITS BY ANALYSIS AND SIMULATION, David Te-Mao Yeh
 ### [2] - Harmonic Instability of Digital Soft-Clipping algorithms, Sean Enderby and Zlatko Baracskai 
